@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Healthcare Packages Section</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg: #f2fbfb;
+        --card-bg: #ffffff;
+        --brand: #27d3b0;
+        --brand-600: #12bda0;
+        --ink: #0e2a47;
+        --muted: #6b8199;
+        --surface: #eaf6f6;
+        --shadow: 0 10px 25px rgba(14, 42, 71, 0.08);
+        --radius-xl: 24px;
+      }
+
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+        color: var(--ink);
+        background: #ffffff;
+      }
+
+      .section {
+        position: relative;
+        padding: 56px 16px 72px;
+        background: linear-gradient(180deg, var(--bg), #fff 60%);
+        overflow: hidden;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .heading {
+        text-align: center;
+        margin-bottom: 24px;
+      }
+      .eyebrow { color: var(--brand-600); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; }
+      .title { font-size: clamp(28px, 4vw, 44px); margin: 8px 0 12px; line-height: 1.1; }
+      .subtitle { color: var(--muted); max-width: 760px; margin: 0 auto; font-size: 16px; }
+
+      /* Tabs */
+      .tabs {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        max-width: 840px;
+        margin: 28px auto 40px;
+        background: #e9f5f5;
+        padding: 10px;
+        border-radius: 18px;
+      }
+      .tab {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 16px 14px;
+        background: transparent;
+        border: none;
+        border-radius: 14px;
+        color: #0f314f;
+        cursor: pointer;
+        transition: transform .15s ease, background .2s ease, color .2s ease;
+        font-weight: 600;
+      }
+      .tab svg { width: 22px; height: 22px; opacity: .9; }
+      .tab:is(:hover, :focus-visible) { background: #fff; outline: none; transform: translateY(-1px); }
+      .tab[aria-selected="true"] { background: linear-gradient(180deg, #aef1e8, #85ecdF); color: #0b2a3f; box-shadow: var(--shadow); }
+
+      /* Cards grid */
+      .cards-wrap {
+        position: relative;
+        background: radial-gradient(100% 100% at 0% 0%, rgba(39,211,176,.06), transparent 60%),
+                    radial-gradient(100% 100% at 100% 0%, rgba(39,211,176,.06), transparent 60%);
+        border-radius: 36px;
+        padding: 26px 18px 34px;
+        box-shadow: 0 20px 60px rgba(14,42,71,.06) inset;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 22px;
+      }
+      .card {
+        grid-column: span 12;
+        border-radius: var(--radius-xl);
+        background: var(--card-bg);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .media { aspect-ratio: 16/9; width: 100%; object-fit: cover; display: block; }
+      .card-body { padding: 22px; }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #e8fbf7;
+        color: var(--brand-600);
+        padding: 8px 12px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 13px;
+        margin-bottom: 8px;
+      }
+      .card h3 { margin: 8px 0 6px; font-size: clamp(18px, 2vw, 22px); }
+      .card p { margin: 0; color: var(--muted); line-height: 1.6; font-size: 15px; }
+      .includes { margin-top: 14px; color: var(--brand-600); font-weight: 700; }
+
+      /* Larger columns */
+      @media (min-width: 720px) {
+        .card { grid-column: span 6; }
+      }
+      @media (min-width: 1024px) {
+        .card { grid-column: span 4; }
+      }
+
+      /* Pagination */
+      .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        margin-top: 28px;
+      }
+      .page-btn {
+        width: 40px; height: 40px;
+        border-radius: 999px;
+        display: grid; place-items: center;
+        border: 1px solid #d8ecea;
+        background: #fff;
+        color: #0a2a44;
+        cursor: pointer;
+        transition: background .2s ease, color .2s ease, border-color .2s ease;
+      }
+      .page-btn[disabled] { opacity: .45; cursor: not-allowed; }
+      .page-btn[aria-current="page"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+      /* Utilities */
+      .sr-only {
+        position: absolute;
+        width: 1px; height: 1px; padding: 0; margin: -1px;
+        overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="section" id="healthcare-packages" aria-labelledby="hcp-title">
+      <div class="container">
+        <div class="heading">
+          <div class="eyebrow">Promoting Best Quality Services</div>
+          <h2 class="title" id="hcp-title">Our amazing Healthcare Packages</h2>
+          <p class="subtitle">As an investment firm our main goal is to provide best services to our customers & create best ideas to help grow our clients.</p>
+        </div>
+
+        <div role="tablist" aria-label="Package categories" class="tabs" id="hcp-tabs">
+          <button role="tab" class="tab" aria-selected="true" data-filter="all" id="tab-all">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 5h7v6H4V5Zm9 0h7v6h-7V5ZM4 13h7v6H4v-6Zm9 0h7v6h-7v-6Z" fill="currentColor"/></svg>
+            <span>Show All</span>
+          </button>
+          <button role="tab" class="tab" aria-selected="false" data-filter="complete" id="tab-complete">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9.5 17.5 4 12l1.4-1.4 4.1 4.1L18.6 5.6 20 7l-10.5 10.5Z" fill="currentColor"/></svg>
+            <span>Complete Care</span>
+          </button>
+          <button role="tab" class="tab" aria-selected="false" data-filter="family" id="tab-family">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3Zm10 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3ZM12 22a5 5 0 0 0-10 0h2a3 3 0 0 1 6 0h2Zm10 0a5 5 0 0 0-10 0h2a3 3 0 0 1 6 0h2Z" fill="currentColor"/></svg>
+            <span>Family Care</span>
+          </button>
+          <button role="tab" class="tab" aria-selected="false" data-filter="fitness" id="tab-fitness">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 7h2v10H7V7Zm8 0h2v10h-2V7ZM3 10h2v4H3v-4Zm16 0h2v4h-2v-4Z" fill="currentColor"/></svg>
+            <span>Fitness Care</span>
+          </button>
+        </div>
+
+        <div class="cards-wrap">
+          <div class="grid" id="hcp-grid" aria-live="polite" aria-busy="false"></div>
+          <nav class="pagination" aria-label="Packages pagination">
+            <button class="page-btn" id="btn-prev" aria-label="Previous page">&#8249;</button>
+            <div id="page-numbers"></div>
+            <button class="page-btn" id="btn-next" aria-label="Next page">&#8250;</button>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Data: sample cards like the reference. Replace/extend as needed.
+      const PACKAGE_CARDS = [
+        { id: 1, title: "Specialized Genetic Testing", category: ["complete"], tests: 40, img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1200&auto=format&fit=crop", desc: "Allergy testing can be useful at different stages of life, like discovering that a family member has a condition." },
+        { id: 2, title: "Glycosylated Hemoglobin", category: ["family"], tests: 40, img: "https://images.unsplash.com/photo-1582719478185-2f06f2a3a9dc?q=80&w=1200&auto=format&fit=crop", desc: "Allergy testing can be useful at different stages of life, like discovering that a family member has a condition." },
+        { id: 3, title: "Coronary Risk Profile (Lipid Profile)", category: ["fitness"], tests: 20, img: "https://images.unsplash.com/photo-1582719478251-1aa0c31d1f7b?q=80&w=1200&auto=format&fit=crop", desc: "Allergy testing can be useful at different stages of life, like discovering that a family member has a condition." },
+        { id: 4, title: "Immunoglobulin Synthesis Testing", category: ["complete", "family"], tests: 20, img: "https://images.unsplash.com/photo-1582719478215-4c10e5e2a3f5?q=80&w=1200&auto=format&fit=crop", desc: "Allergy testing can be useful at different stages of life, like discovering that a family member has a condition." },
+        { id: 5, title: "Advanced Fitness Screening", category: ["fitness"], tests: 28, img: "https://images.unsplash.com/photo-1582719478186-0c87c8a2cf6c?q=80&w=1200&auto=format&fit=crop", desc: "Identify potential risks early and optimise your training with lab-backed insights." },
+        { id: 6, title: "Pediatric Wellness Panel", category: ["family"], tests: 18, img: "https://images.unsplash.com/photo-1629909623234-c1804e761dde?q=80&w=1200&auto=format&fit=crop", desc: "Comprehensive screening tailored for children and young teens." },
+        { id: 7, title: "Comprehensive Health Checkup", category: ["complete"], tests: 45, img: "https://images.unsplash.com/photo-1551190822-a9333d879b1f?q=80&w=1200&auto=format&fit=crop", desc: "Full body analysis for annual preventive care and baseline metrics." },
+        { id: 8, title: "Cardio Performance", category: ["fitness"], tests: 16, img: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?q=80&w=1200&auto=format&fit=crop", desc: "VO2, lipid and metabolic markers for endurance and recovery." },
+      ];
+
+      const state = {
+        filter: 'all',
+        page: 1,
+        perPage: 6,
+      };
+
+      const grid = document.getElementById('hcp-grid');
+      const pageNumbers = document.getElementById('page-numbers');
+      const prevBtn = document.getElementById('btn-prev');
+      const nextBtn = document.getElementById('btn-next');
+      const tabs = Array.from(document.querySelectorAll('#hcp-tabs .tab'));
+
+      function getFiltered() {
+        if (state.filter === 'all') return PACKAGE_CARDS;
+        return PACKAGE_CARDS.filter(card => card.category.includes(state.filter));
+      }
+
+      function paginate(items) {
+        const start = (state.page - 1) * state.perPage;
+        return items.slice(start, start + state.perPage);
+      }
+
+      function renderCards() {
+        const items = paginate(getFiltered());
+        grid.setAttribute('aria-busy', 'true');
+        grid.innerHTML = items.map(card => `
+          <article class="card" data-id="${card.id}">
+            <img class="media" src="${card.img}" alt="${card.title}" loading="lazy"/>
+            <div class="card-body">
+              <span class="badge">Includes <span aria-hidden="true">${card.tests}</span><span class="sr-only"> ${card.tests} tests</span></span>
+              <h3>${card.title}</h3>
+              <p>${card.desc}</p>
+              <div class="includes">Includes ${card.tests} tests</div>
+            </div>
+          </article>
+        `).join('');
+        grid.removeAttribute('aria-busy');
+      }
+
+      function renderPagination() {
+        const totalItems = getFiltered().length;
+        const totalPages = Math.max(1, Math.ceil(totalItems / state.perPage));
+        state.page = Math.min(state.page, totalPages);
+
+        pageNumbers.innerHTML = '';
+        for (let i = 1; i <= totalPages; i++) {
+          const btn = document.createElement('button');
+          btn.className = 'page-btn';
+          btn.textContent = String(i);
+          btn.setAttribute('aria-current', i === state.page ? 'page' : 'false');
+          btn.addEventListener('click', () => { state.page = i; update(); });
+          pageNumbers.appendChild(btn);
+        }
+        prevBtn.disabled = state.page === 1;
+        nextBtn.disabled = state.page === totalPages;
+      }
+
+      function updateTabs() {
+        tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.filter === state.filter)));
+      }
+
+      function update() {
+        updateTabs();
+        renderPagination();
+        renderCards();
+      }
+
+      // Events
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const newFilter = tab.dataset.filter;
+          if (state.filter !== newFilter) {
+            state.filter = newFilter;
+            state.page = 1;
+            update();
+          }
+        });
+      });
+      prevBtn.addEventListener('click', () => { if (state.page > 1) { state.page--; update(); } });
+      nextBtn.addEventListener('click', () => { state.page++; update(); });
+
+      // Responsive cards per page: 1 on small, 4 on large, 6 default medium
+      function setPerPage() {
+        const w = window.innerWidth;
+        state.perPage = w < 640 ? 3 : w >= 1024 ? 6 : 6;
+      }
+      window.addEventListener('resize', () => { const old = state.perPage; setPerPage(); if (old !== state.perPage) update(); });
+
+      // Init
+      setPerPage();
+      update();
+    </script>
+  </body>
+  </html>
+
